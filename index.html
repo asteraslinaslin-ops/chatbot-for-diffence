@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Defence Forces AI Assistant | Sentinel</title>
+    <meta name="description" content="Official AI Assistant for the Indian Defence Forces information and recruitment.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Indian_Armed_Forces_logo.png" alt="Indian Armed Forces Logo" class="main-logo">
+                <div class="logo-text">
+                    <h1>SENTINEL</h1>
+                    <span>Defence Intelligence</span>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <button class="nav-btn active" data-branch="all">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Unified Command</span>
+                </button>
+                <button class="nav-btn" data-branch="army">
+                    <i class="fas fa-mountain"></i>
+                    <span>Indian Army</span>
+                </button>
+                <button class="nav-btn" data-branch="navy">
+                    <i class="fas fa-ship"></i>
+                    <span>Indian Navy</span>
+                </button>
+                <button class="nav-btn" data-branch="airforce">
+                    <i class="fas fa-jet-fighter"></i>
+                    <span>Indian Air Force</span>
+                </button>
+                <hr class="nav-divider">
+                <button class="nav-btn" id="gallantry-btn">
+                    <i class="fas fa-medal"></i>
+                    <span>Gallantry Wall</span>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-switcher">
+                    <i class="fas fa-moon"></i>
+                    <span>Tactical Mode</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">J</div>
+                    <div class="user-info">
+                        <p class="user-name">Jai Hind</p>
+                        <p class="user-role">Candidate</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content (Chat Area) -->
+        <main class="main-viewport">
+            <!-- Header HUD -->
+            <header class="hud-header">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span>System Online</span>
+                </div>
+                <div class="current-branch-display">
+                    <p id="branch-title">MODERN DEFENCE ASSISTANT</p>
+                </div>
+                <div class="hud-actions">
+                    <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                    <button class="icon-btn"><i class="fas fa-gear"></i></button>
+                </div>
+            </header>
+
+            <!-- Chat Window -->
+            <div class="chat-wrapper">
+                <div class="chat-container" id="chat-messages">
+                    <!-- Bot Welcome Message -->
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Jai Hind! I am <strong>Sentinel</strong>, your dedicated AI assistant for the Indian Defence Forces.</p>
+                            <p>How can I assist you today? You can ask about recruitment, branches, or any general information.</p>
+                            <div class="quick-suggestions">
+                                <button onclick="sendMessage('How to join the Army?')">Join Army</button>
+                                <button onclick="sendMessage('Tell me about the Navy')">Naval Info</button>
+                                <button onclick="sendMessage('Air Force recruitment')">Air Force Careers</button>
+                                <button onclick="sendMessage('What are the gallantry awards?')">Gallantry Awards</button>
+                            </div>
+                        </div>
+                        <span class="message-time">16:50</span>
+                    </div>
+                </div>
+
+                <!-- Input HUD -->
+                <footer class="input-hud">
+                    <div class="input-container">
+                        <button class="attach-btn"><i class="fas fa-paperclip"></i></button>
+                        <input type="text" id="user-input" placeholder="Enter tactical query..." autocomplete="off">
+                        <button id="send-btn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span>Encrypted & Secured Channel</span>
+                        <span>v2.0.4-Sentinel</span>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <div id="gallantry-modal" class="modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2><i class="fas fa-medal"></i> DECORATED HEROES</h2>
+                <button class="close-modal">&times;</button>
+            </header>
+            <div class="gallantry-grid" id="gallantry-grid">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
